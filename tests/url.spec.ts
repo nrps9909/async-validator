@@ -43,6 +43,11 @@ describe('url', () => {
     '//example.xn--p1ai/',
     'www.example.xn--p1ai/',
     'https://example.com/path.xn--a/',
+    'https://example.com/@xn--a.example',
+    'https://example.com/?email=user@xn--a.example',
+    'https://example.com?email=user@xn--a.example',
+    'https://example.com#user@xn--a.example',
+    'https://user:pass@xn--bcher-kva.example/',
     'http://example.рф/',
   ])('accepts URL %s', async v => {
     const schema = new Schema({ v: { type: 'url' } });
@@ -57,6 +62,7 @@ describe('url', () => {
     'http://[fe80::1%25eth%2D0]/',
     'http://example.xn--a/',
     'https://xn--a.example/',
+    'https://user:pass@xn--a.example/@example.com',
     'http://xn--bcher-kva.１２７/',
     '//example.xn--a/',
     'www.example.xn--a/',

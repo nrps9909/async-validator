@@ -80,8 +80,9 @@ const types = {
     const hostname = match[1];
     if (/(^|\.)xn--/i.test(hostname)) {
       try {
-        // Some URL parsers skip IDNA checks for ASCII-only hosts. A Unicode
-        // prefix forces IDNA conversion without changing the final label.
+        // Some URL parsers skip IDNA checks for ASCII-only hosts. Prepend a
+        // temporary é label to trigger conversion and verify it became xn--9ca
+        // (the ACE prefix "xn--" plus the Punycode encoding "9ca").
         return new URL(`http://é.${hostname}`).hostname.startsWith('xn--9ca.');
       } catch {
         return false;

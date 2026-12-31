@@ -45,7 +45,7 @@ export default () => {
     options && options.exact ? v6exact : new RegExp(`${b(options)}${v6}${b(options)}`, 'g');
 
   const protocol = `(?:(?:[a-z]+:)?//)`;
-  const auth = '(?:\\S+(?::\\S*)?@)?';
+  const auth = '(?:[^\\s/?#]+@)?';
   const ipv4 = ip.v4().source;
   const ipv6 = `\\[${v6Address}\\]`;
   const host = '(?:(?:[a-z\\u00a1-\\uffff0-9][-_]*)*[a-z\\u00a1-\\uffff0-9]+)';
