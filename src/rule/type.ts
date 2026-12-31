@@ -72,7 +72,13 @@ const types = {
     if (typeof value !== 'string' || value.length > 2048) {
       return false;
     }
-    const match = getUrlRegex().exec(value);
+    const urlRegex = getUrlRegex();
+    let match = urlRegex.exec(value);
+    // Preserve the original format check, then re-match the host for schemes
+    // where a backslash ends the authority and any following @ is in the path.
+    if (match && /^(?:https?|ftp):\/\/[^/?#\\]*\\/i.test(value)) {
+      match = urlRegex.exec(value.replace('\\', '/'));
+    }
     if (!match) {
       return false;
     }
